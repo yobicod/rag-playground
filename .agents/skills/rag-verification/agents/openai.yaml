@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG Verification"
+  short_description: "Review P0 evidence and run offline RAG regressions"
+  default_prompt: "Use $rag-verification to review the local RAG test evidence and identify pending live checks."

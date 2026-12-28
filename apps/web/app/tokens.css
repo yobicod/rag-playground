@@ -1,0 +1,20 @@
+:root {
+  --ink: #191c22;
+  --muted: #606875;
+  --line: #e2e5eb;
+  --wash: #f5f6f9;
+  --paper: white;
+  --blue: #0666d7;
+  --tint: #e4efff;
+  --green: #137856;
+  --amber: #925300;
+  --red: #bf3434;
+  --r: 9px;
+  --sheet: 16px;
+  --shadow: 0 12px 38px #19325617, 0 1px 4px #19325612;
+  --s: 4px;
+  --gap: 16px;
+  --rail: 236px;
+  --speed: 160ms;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}

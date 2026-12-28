@@ -1,0 +1,30 @@
+{"id": "EN-SYN-01:text", "language": "en", "modality": "text", "split": "tune", "question": "What does EN-SYN-01 cover?", "expected": "roadside assistance", "sources": ["EN-SYN-01.docx:paragraph"]}
+{"id": "EN-SYN-01:table", "language": "en", "modality": "table", "split": "tune", "question": "What is the limit for EN-SYN-01?", "expected": "2500 THB", "sources": ["EN-SYN-01.docx:table"]}
+{"id": "EN-SYN-01:image", "language": "en", "modality": "image", "split": "tune", "question": "What is step two for EN-SYN-01?", "expected": "Call the claims desk", "sources": ["EN-SYN-01.docx:figure"]}
+{"id": "EN-SYN-01:negative", "language": "en", "modality": "negative", "split": "tune", "question": "Does EN-SYN-01 cover pets?", "expected": null, "sources": []}
+{"id": "EN-SYN-02:text", "language": "en", "modality": "text", "split": "held_out", "question": "What does EN-SYN-02 cover?", "expected": "roadside assistance", "sources": ["EN-SYN-02.docx:paragraph"]}
+{"id": "EN-SYN-02:table", "language": "en", "modality": "table", "split": "held_out", "question": "What is the limit for EN-SYN-02?", "expected": "2600 THB", "sources": ["EN-SYN-02.docx:table"]}
+{"id": "EN-SYN-02:image", "language": "en", "modality": "image", "split": "held_out", "question": "What is step two for EN-SYN-02?", "expected": "Call the claims desk", "sources": ["EN-SYN-02.docx:figure"]}
+{"id": "EN-SYN-02:negative", "language": "en", "modality": "negative", "split": "held_out", "question": "Does EN-SYN-02 cover pets?", "expected": null, "sources": []}
+{"id": "EN-SYN-03:text", "language": "en", "modality": "text", "split": "held_out", "question": "What does EN-SYN-03 cover?", "expected": "roadside assistance", "sources": ["EN-SYN-03.docx:paragraph"]}
+{"id": "EN-SYN-03:table", "language": "en", "modality": "table", "split": "held_out", "question": "What is the limit for EN-SYN-03?", "expected": "2700 THB", "sources": ["EN-SYN-03.docx:table"]}
+{"id": "EN-SYN-03:image", "language": "en", "modality": "image", "split": "held_out", "question": "What is step two for EN-SYN-03?", "expected": "Call the claims desk", "sources": ["EN-SYN-03.docx:figure"]}
+{"id": "EN-SYN-03:negative", "language": "en", "modality": "negative", "split": "held_out", "question": "Does EN-SYN-03 cover pets?", "expected": null, "sources": []}
+{"id": "EN-SYN-04:text", "language": "en", "modality": "text", "split": "held_out", "question": "What does EN-SYN-04 cover?", "expected": "roadside assistance", "sources": ["EN-SYN-04.docx:paragraph"]}
+{"id": "EN-SYN-04:table", "language": "en", "modality": "table", "split": "held_out", "question": "What is the limit for EN-SYN-04?", "expected": "2800 THB", "sources": ["EN-SYN-04.docx:table"]}
+{"id": "en:fifth-text", "language": "en", "modality": "text", "split": "held_out", "question": "What coverage does EN-SYN-05 provide?", "expected": "roadside assistance", "sources": ["EN-SYN-05.docx:paragraph"]}
+{"id": "TH-SYN-01:text", "language": "th", "modality": "text", "split": "tune", "question": "TH-SYN-01 คุ้มครองอะไร", "expected": "บริการช่วยเหลือรถเสีย", "sources": ["TH-SYN-01.docx:paragraph"]}
+{"id": "TH-SYN-01:table", "language": "th", "modality": "table", "split": "tune", "question": "วงเงินตาม TH-SYN-01 เท่าใด", "expected": "2500 THB", "sources": ["TH-SYN-01.docx:table"]}
+{"id": "TH-SYN-01:image", "language": "th", "modality": "image", "split": "tune", "question": "ขั้นตอนที่สองของ TH-SYN-01 คืออะไร", "expected": "Call the claims desk", "sources": ["TH-SYN-01.docx:figure"]}
+{"id": "TH-SYN-01:negative", "language": "th", "modality": "negative", "split": "tune", "question": "TH-SYN-01 คุ้มครองสัตว์เลี้ยงหรือไม่", "expected": null, "sources": []}
+{"id": "TH-SYN-02:text", "language": "th", "modality": "text", "split": "held_out", "question": "TH-SYN-02 คุ้มครองอะไร", "expected": "บริการช่วยเหลือรถเสีย", "sources": ["TH-SYN-02.docx:paragraph"]}
+{"id": "TH-SYN-02:table", "language": "th", "modality": "table", "split": "held_out", "question": "วงเงินตาม TH-SYN-02 เท่าใด", "expected": "2600 THB", "sources": ["TH-SYN-02.docx:table"]}
+{"id": "TH-SYN-02:image", "language": "th", "modality": "image", "split": "held_out", "question": "ขั้นตอนที่สองของ TH-SYN-02 คืออะไร", "expected": "Call the claims desk", "sources": ["TH-SYN-02.docx:figure"]}
+{"id": "TH-SYN-02:negative", "language": "th", "modality": "negative", "split": "held_out", "question": "TH-SYN-02 คุ้มครองสัตว์เลี้ยงหรือไม่", "expected": null, "sources": []}
+{"id": "TH-SYN-03:text", "language": "th", "modality": "text", "split": "held_out", "question": "TH-SYN-03 คุ้มครองอะไร", "expected": "บริการช่วยเหลือรถเสีย", "sources": ["TH-SYN-03.docx:paragraph"]}
+{"id": "TH-SYN-03:table", "language": "th", "modality": "table", "split": "held_out", "question": "วงเงินตาม TH-SYN-03 เท่าใด", "expected": "2700 THB", "sources": ["TH-SYN-03.docx:table"]}
+{"id": "TH-SYN-03:image", "language": "th", "modality": "image", "split": "held_out", "question": "ขั้นตอนที่สองของ TH-SYN-03 คืออะไร", "expected": "Call the claims desk", "sources": ["TH-SYN-03.docx:figure"]}
+{"id": "TH-SYN-03:negative", "language": "th", "modality": "negative", "split": "held_out", "question": "TH-SYN-03 คุ้มครองสัตว์เลี้ยงหรือไม่", "expected": null, "sources": []}
+{"id": "TH-SYN-04:text", "language": "th", "modality": "text", "split": "held_out", "question": "TH-SYN-04 คุ้มครองอะไร", "expected": "บริการช่วยเหลือรถเสีย", "sources": ["TH-SYN-04.docx:paragraph"]}
+{"id": "TH-SYN-04:table", "language": "th", "modality": "table", "split": "held_out", "question": "วงเงินตาม TH-SYN-04 เท่าใด", "expected": "2800 THB", "sources": ["TH-SYN-04.docx:table"]}
+{"id": "th:fifth-text", "language": "th", "modality": "text", "split": "held_out", "question": "TH-SYN-05 ให้ความคุ้มครองอะไร", "expected": "บริการช่วยเหลือรถเสีย", "sources": ["TH-SYN-05.docx:paragraph"]}

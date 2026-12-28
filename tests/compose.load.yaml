@@ -1,0 +1,11 @@
+services:
+  api:
+    command: [uvicorn, mock_load_server:app, --host, 0.0.0.0, --port, "8000", --app-dir, /test]
+    environment:
+      PYTHONPATH: /app
+      ENABLE_SYNTHETIC_LOAD: "1"
+      SYNTHETIC_LOAD_PASSWORD: ${SYNTHETIC_LOAD_PASSWORD:?Set a test-only password}
+    volumes:
+      - ./tests:/test:ro
+  web:
+    ports: !override ["127.0.0.1:3011:3000"]

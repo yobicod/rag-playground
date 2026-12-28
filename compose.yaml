@@ -1,0 +1,113 @@
+x-backend: &backend
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://policy:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/policy
+    MINIO_ROOT_USER: ${MINIO_ROOT_USER:-policy-storage}
+    MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    OPENROUTER_EMBEDDING_MODEL: ${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
+    OPENROUTER_RERANK_MODEL: ${OPENROUTER_RERANK_MODEL:-cohere/rerank-v3.5}
+    OPENROUTER_VISION_MODEL: ${OPENROUTER_VISION_MODEL:-google/gemini-3.5-flash}
+    OPENROUTER_CHAT_MODEL: ${OPENROUTER_CHAT_MODEL:-google/gemini-3.5-flash}
+    EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
+    REQUIRE_ZDR: ${REQUIRE_ZDR:-false}
+    INGESTION_CONCURRENCY_LIMIT: ${INGESTION_CONCURRENCY_LIMIT:-2}
+    QUERY_CONCURRENCY_LIMIT: ${QUERY_CONCURRENCY_LIMIT:-20}
+    QUERY_DAILY_BUDGET_MICROUSD: ${QUERY_DAILY_BUDGET_MICROUSD:-0}
+    INGESTION_DAILY_BUDGET_MICROUSD: ${INGESTION_DAILY_BUDGET_MICROUSD:-0}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+  networks: [private, provider-egress]
+
+services:
+  postgres:
+    image: postgres:17.6
+    environment:
+      POSTGRES_USER: policy
+      POSTGRES_DB: policy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [postgres:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U policy -d policy"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7.4.5
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redis:/data]
+    networks: [private]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+  minio:
+    build: docker/minio
+    command: [server, /data]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-policy-storage}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    volumes: [minio:/data]
+    networks: [private]
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    volumes: [qdrant:/qdrant/storage]
+    networks: [private]
+  migrate:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    networks: [private]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      minio:
+        condition: service_started
+    networks: [private, frontend, provider-egress]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  worker:
+    <<: *backend
+    command: [celery, -A, apps.api.worker, worker, --loglevel=WARNING]
+    depends_on:
+      api:
+        condition: service_healthy
+  dispatcher:
+    <<: *backend
+    command: [python, -m, apps.api.dispatch]
+    depends_on:
+      api:
+        condition: service_healthy
+  web:
+    build: apps/web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [frontend]
+
+networks:
+  private:
+    internal: true
+  frontend:
+  provider-egress:
+
+volumes:
+  postgres:
+  redis:
+  minio:
+  qdrant:

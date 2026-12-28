@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Viewport captures</title
+  ><link rel="stylesheet" href="prototypes/styles/base.css" /><style>
+    main {
+      margin: auto;
+      padding: 24px;
+      max-width: 1488px;
+    }
+    img {
+      max-width: 100%;
+      border: 1px solid var(--line);
+      margin-block: 16px;
+    }
+  </style>
+  <main>
+    <h1>Viewport captures</h1>
+    <div class="row">
+      <select aria-label="Screen"></select
+      ><select aria-label="Viewport"></select>
+    </div>
+    <a><img alt="Selected prototype capture" /></a>
+  </main>
+  <script>
+    const [screenName, size] = document.querySelectorAll("select");
+    for (let item of [
+      "index",
+      "login",
+      "library",
+      "viewer",
+      "ask",
+      "people",
+      "activity",
+      "system",
+    ])
+      screenName.add(new Option(item));
+    for (let w of [1440, 1280, 768, 390]) size.add(new Option(w));
+    function show() {
+      document.querySelector("a").href = document.querySelector("img").src =
+        "screenshots/" + screenName.value + "-" + size.value + ".jpg";
+    }
+    screenName.onchange = size.onchange = show;
+    show();
+  </script>
+</html>
