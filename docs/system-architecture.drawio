@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="System architecture" id="policy-architecture">
+    <mxGraphModel page="1" pageWidth="1640" pageHeight="1010" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Policy Library   /   System architecture" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=32;fontStyle=1;align=left;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="30" y="18" width="1550" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" vertex="1" value="Permission-aware multimodal retrieval     •     P0 runtime     •     Arrows show requests and work delivery. Responses follow the same paths." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=left;fontColor=#4A647C;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="32" y="73" width="1570" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="local" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#F3F7FC;strokeColor=#C4D5E6;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="237" y="130" width="1120" height="831" as="geometry" />
+        </mxCell>
+        <mxCell id="local-label" parent="1" vertex="1" value="LOCAL HOST    /    DOCKER COMPOSE" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=left;fontColor=#345578;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="259" y="143" width="500" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="26" y="208" width="153" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="client-title" parent="1" vertex="1" value="Browser" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="30" y="217" width="145" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="client-body" parent="1" vertex="1" value="Policy owners&#10;and readers" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="32" y="251" width="141" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="269" y="208" width="219" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="web-title" parent="1" vertex="1" value="Next.js" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="273" y="217" width="211" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="web-body" parent="1" vertex="1" value="Sign-in, library, viewer&#10;and cited Q&amp;A" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="275" y="251" width="207" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E4F0FF;strokeColor=#6A9CD1;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="604" y="193" width="306" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" parent="1" vertex="1" value="FastAPI" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#084C99;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="608" y="202" width="298" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="api-body" parent="1" vertex="1" value="Session and document ACLs&#10;Upload, sharing and deletion&#10;Scoped retrieval and SSE" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="610" y="236" width="294" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFF1DA;strokeColor=#D6A451;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1030" y="193" width="292" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-title" parent="1" vertex="1" value="OpenRouter adapter" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#84480D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1034" y="202" width="284" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-body" parent="1" vertex="1" value="Shared API and worker code&#10;Budget and concurrency checks&#10;Revalidate before submission" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1036" y="236" width="280" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFF1DA;strokeColor=#D6A451;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1410" y="165" width="205" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-title" parent="1" vertex="1" value="OpenRouter" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#84480D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1414" y="174" width="197" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-body" parent="1" vertex="1" value="External inference&#10;&#10;OCR and vision&#10;Embeddings&#10;Reranking&#10;Answer generation" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1416" y="208" width="193" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" parent="1" edge="1" source="client" target="web" value="3000" style="edgeStyle=none;rounded=1;strokeColor=#265F9B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#265F9B;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" parent="1" edge="1" source="web" target="api" value="/api/*" style="edgeStyle=none;rounded=1;strokeColor=#265F9B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#265F9B;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" parent="1" edge="1" source="api" target="adapter" value="Query" style="edgeStyle=none;rounded=1;strokeColor=#A25B13;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#A25B13;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" parent="1" edge="1" source="adapter" target="provider" value="HTTPS" style="edgeStyle=none;rounded=1;strokeColor=#A25B13;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#A25B13;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatcher" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E0F5EF;strokeColor=#6BAF9E;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="269" y="473" width="254" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatcher-title" parent="1" vertex="1" value="Dispatcher" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#095C50;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="273" y="482" width="246" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatcher-body" parent="1" vertex="1" value="Outbox polling, lease recovery&#10;and storage reconciliation" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="275" y="516" width="242" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E0F5EF;strokeColor=#6BAF9E;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="604" y="473" width="306" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="redis-title" parent="1" vertex="1" value="Redis" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#095C50;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="608" y="482" width="298" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="redis-body" parent="1" vertex="1" value="Celery tasks carry IDs only&#10;Rate limits and provider slots" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="610" y="516" width="294" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E0F5EF;strokeColor=#6BAF9E;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1030" y="473" width="292" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="worker-title" parent="1" vertex="1" value="Celery worker" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#095C50;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1034" y="482" width="284" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="worker-body" parent="1" vertex="1" value="Isolated parsing and extraction&#10;Chunking, indexing and cleanup" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1036" y="516" width="280" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" parent="1" edge="1" source="dispatcher" target="redis" value="Publish" style="edgeStyle=none;rounded=1;strokeColor=#137965;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#137965;labelBackgroundColor=#FFFFFF;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" parent="1" edge="1" source="redis" target="worker" value="" style="edgeStyle=none;rounded=1;strokeColor=#137965;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#137965;labelBackgroundColor=#FFFFFF;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" parent="1" edge="1" source="worker" target="adapter" value="Vision and embeddings" style="edgeStyle=none;rounded=1;strokeColor=#A25B13;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=14;fontFamily=Helvetica;fontColor=#A25B13;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" parent="1" edge="1" source="api" target="redis" value="Rate limits and slots" style="edgeStyle=none;rounded=1;strokeColor=#265F9B;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=14;fontFamily=Helvetica;fontColor=#265F9B;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E7EEF7;strokeColor=#B9CBE0;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="269" y="706" width="1053" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="store-title" parent="1" vertex="1" value="PRIVATE STORAGE    /    Persistent volumes" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=left;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="285" y="716" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="288" y="768" width="359" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-title" parent="1" vertex="1" value="PostgreSQL" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="292" y="777" width="351" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-body" parent="1" vertex="1" value="Identities, grants, document versions&#10;Canonical chunks, outbox and audit" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="294" y="811" width="347" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="minio" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="666" y="768" width="302" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="minio-title" parent="1" vertex="1" value="MinIO" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="670" y="777" width="294" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="minio-body" parent="1" vertex="1" value="Private originals, page previews&#10;and image artifacts" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="672" y="811" width="290" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="qdrant" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="987" y="768" width="316" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="qdrant-title" parent="1" vertex="1" value="Qdrant" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="991" y="777" width="308" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="qdrant-body" parent="1" vertex="1" value="Dense vectors and filter metadata&#10;Candidate IDs rechecked in SQL" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="993" y="811" width="304" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="e49" parent="1" edge="1" source="dispatcher" target="storage" value="Poll and reconcile" style="edgeStyle=none;rounded=1;strokeColor=#64778D;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.12;entryY=0;fontSize=14;fontFamily=Helvetica;fontColor=#64778D;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" parent="1" edge="1" source="worker" target="storage" value="Write, verify and purge" style="edgeStyle=none;rounded=1;strokeColor=#64778D;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.86;entryY=0;fontSize=14;fontFamily=Helvetica;fontColor=#64778D;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e51" parent="1" edge="1" source="api" target="storage" value="" style="edgeStyle=none;rounded=1;strokeColor=#265F9B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.85;entryX=0.665;entryY=0;fontSize=14;fontFamily=Helvetica;fontColor=#265F9B;labelBackgroundColor=#FFFFFF;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="969" y="327" />
+              <mxPoint x="969" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="access" parent="1" vertex="1" value="ACL checks, files and search" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=center;fontColor=#265F9B;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="702" y="640" width="255" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" parent="1" vertex="1" value="Operations    •    Alembic migrations, account and group CLI, index rebuilds and health probes" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#405A74;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="280" y="916" width="1028" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="client-note" parent="1" vertex="1" value="Only published port&#10;127.0.0.1:3000" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=center;fontColor=#536980;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="14" y="348" width="178" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="external-note" parent="1" vertex="1" value="Provider requests use&#10;server credentials.&#10;Only synthetic material&#10;is permitted." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=center;fontColor=#84480D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="1380" y="392" width="258" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" vertex="1" value="API commits document changes and outbox events together in PostgreSQL. The dispatcher publishes committed work to Redis." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=left;fontColor=#136459;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+          <mxGeometry x="265" y="368" width="310" height="92" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

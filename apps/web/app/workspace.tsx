@@ -395,7 +395,9 @@ export default function Workspace({
           <span className="avatar" aria-hidden="true">
             {user.email[0]?.toUpperCase()}
           </span>
-          <span>{user.email}</span>
+          <span>
+            <Email address={user.email} />
+          </span>
           <button onClick={logout}>Sign out</button>
         </div>
       </aside>
@@ -546,7 +548,12 @@ export default function Workspace({
             </div>
             <div className="list-tools">
               <small>
-                {more || offset > 0 ? "Filters apply to this page" : ""}
+                {!loadingList &&
+                  (more || offset > 0
+                    ? "Filters apply to this page"
+                    : filtered.length === 1
+                      ? "1 document"
+                      : `${filtered.length} documents`)}
               </small>
               <label>
                 Sort by{" "}
@@ -581,7 +588,7 @@ export default function Workspace({
                         <span>{doc.filename}</span>
                       </Link>
                       <span className="owner">
-                        {doc.is_owner ? "You" : doc.owner}
+                        {doc.is_owner ? "You" : <Email address={doc.owner} />}
                       </span>
                       <Status doc={doc} />
                       <span className="date">
@@ -793,5 +800,18 @@ function FileIcon({ doc }: { doc: Document }) {
     <span className={`file ${extension}`} aria-hidden="true">
       {extension.slice(0, 4).toUpperCase()}
     </span>
+  );
+}
+
+function Email({ address }: { address?: string }) {
+  if (!address) return null;
+  const at = address.lastIndexOf("@");
+  if (at < 0) return address;
+  return (
+    <>
+      {address.slice(0, at + 1)}
+      <wbr />
+      {address.slice(at + 1)}
+    </>
   );
 }

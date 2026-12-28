@@ -53,7 +53,46 @@ async function stubAPI(page: Page) {
       });
     }
     if (path === "/api/documents") {
-      const items = deleted ? [] : [fixture];
+      const shared = {
+        ...fixture,
+        is_owner: false,
+        owner: "claims.review@example.test",
+      };
+      const items = [
+        ...(deleted ? [] : [fixture]),
+        {
+          ...shared,
+          id: "2",
+          filename: "Claims process.png",
+          mime: "image/png",
+        },
+        {
+          ...fixture,
+          id: "3",
+          filename: "Outpatient benefits.docx",
+          mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        },
+        {
+          ...fixture,
+          id: "4",
+          filename: "Accident rider.pdf",
+          status: "FAILED",
+          error_code: "OCR_TIMEOUT",
+        },
+        {
+          ...shared,
+          id: "5",
+          filename:
+            "Travel protection and emergency medical assistance – 2026.pdf",
+          status: "PROCESSING",
+        },
+        {
+          ...fixture,
+          id: "6",
+          filename: "แบบฟอร์มเคลม.jpg",
+          mime: "image/jpeg",
+        },
+      ];
       if (uploaded)
         items.push({
           ...fixture,

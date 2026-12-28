@@ -1,5 +1,7 @@
 # rag-playground
 
+- Whenever anything is added, changed, or removed, update the relevant documentation in the project-root [docs/](docs/) directory in the same change. Keep the index, system architecture, and affected draw.io sequence diagrams in sync, including the combined sequence file. Verify the updates before finishing.
+
 - Follow [PRD.md v2.0](PRD.md) and use [DESIGN.md](DESIGN.md) for UI work. Keep changes small and use OpenSpec for spec-driven development.
 - P0 is archived. [P1](openspec/changes/add-hybrid-retrieval-and-audit/proposal.md) awaits separate approval.
 - Preserve tenant isolation, document authorization through retrieval and streaming, multimodal provenance and deletion consistency.
