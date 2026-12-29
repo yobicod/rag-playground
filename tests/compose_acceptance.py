@@ -95,12 +95,27 @@ def main():
         assert alice.post(path + "/permissions", json={
             "principal_type": "user", "principal_id": str(users["other"][1]),
         }).status_code == 404
+        targets = alice.get("/api/principals").json()
+        assert users["other"][0] not in {target["label"] for target in targets}
+        assert users["bob"][0] in {target["label"] for target in targets}
         for kind, principal in [("user", users["bob"][1]), ("group", group)]:
             grant = alice.post(path + "/permissions", json={
                 "principal_type": kind, "principal_id": str(principal),
             })
             assert grant.status_code == 200, grant.text
+            # Repeating a grant is idempotent. Readers cannot reshare or mutate it.
+            repeated = alice.post(path + "/permissions", json={
+                "principal_type": kind, "principal_id": str(principal),
+            })
+            assert repeated.json()["id"] == grant.json()["id"]
+            assert len(alice.get(path + "/permissions").json()) == 1
             assert bob.get(path + "/download").content == original
+            assert bob.get(path + "/permissions").status_code == 404
+            assert bob.post(path + "/permissions", json={
+                "principal_type": "user", "principal_id": str(users["admin"][1]),
+            }).status_code == 404
+            assert bob.delete(path + "/permissions/" + grant.json()["id"]).status_code == 404
+            assert bob.post(path + "/retry").status_code == 404
             assert bob.delete(path).status_code == 404
             assert alice.delete(path + "/permissions/" + grant.json()["id"]).status_code == 204
             assert bob.get(path + "/download").status_code == 404

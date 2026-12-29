@@ -1,0 +1,19 @@
+services:
+  web:
+    ports: !override ["127.0.0.1:3019:3000"]
+  postgres:
+    ports: ["127.0.0.1::5432"]
+    networks: !override [private, schema-test]
+networks:
+  private:
+    ipam:
+      config: [{subnet: 10.231.219.0/26}]
+  frontend:
+    ipam:
+      config: [{subnet: 10.231.219.64/26}]
+  provider-egress:
+    ipam:
+      config: [{subnet: 10.231.219.128/26}]
+  schema-test:
+    ipam:
+      config: [{subnet: 10.231.219.192/26}]

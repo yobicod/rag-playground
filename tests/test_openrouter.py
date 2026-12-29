@@ -196,3 +196,34 @@ async def test_verified_upstream_embedding_alias_is_scoped_to_configured_model()
         assert await OpenRouter(matching, client).embed(["one"], guard) == [[1, 2]]
         with pytest.raises(InvalidProviderResponse):
             await OpenRouter(different, client).embed(["one"], guard)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("operation", ["embed", "rerank"])
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "boolean_index", "out_of_range", "nonfinite", "boolean_value"])
+async def test_invalid_provider_batch_is_rejected_as_a_whole(operation, fault):
+    config = settings(openrouter_api_key="synthetic")
+    index = {"duplicate": 0, "boolean_index": True, "out_of_range": 2}.get(fault, 1)
+    value = {"nonfinite": float("inf"), "boolean_value": True}.get(fault, .9)
+    entries = [
+        {"index": 0, "embedding": [1, 0], "relevance_score": .8},
+        {"index": index, "embedding": [0, value], "relevance_score": value},
+    ]
+    if fault == "missing":
+        entries.pop()
+    payload = ({"model": config.openrouter_embedding_model, "data": entries}
+               if operation == "embed" else {"results": entries})
+
+    async def guard():
+        pass
+
+    def mock(request):
+        return httpx.Response(200, content=json.dumps(payload))
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(mock)) as client:
+        provider = OpenRouter(config, client)
+        with pytest.raises(InvalidProviderResponse):
+            if operation == "embed":
+                await provider.embed(["a", "b"], guard)
+            else:
+                await provider.rerank("question", ["a", "b"], guard)

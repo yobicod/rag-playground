@@ -20,16 +20,23 @@ class LibraryUser(HttpUser):
         if os.environ.get("LOADTEST_MOCK_STACK") != "1":
             raise RuntimeError("Sustained tests require an explicitly mocked test stack")
         self.client.headers["Origin"] = origin
+        account = next(accounts) % 20
         self.client.post("/api/auth/login", json={
-            "email": f"load{next(accounts) % 20}@example.test", "password": os.environ["LOADTEST_PASSWORD"],
+            "email": f"load{account}@example.test", "password": os.environ["LOADTEST_PASSWORD"],
         }).raise_for_status()
         self.documents = deque()
         with pymupdf.open() as document:
             document.new_page().insert_text((72, 72), "Synthetic motor policy. Roadside assistance limit THB 2500.")
             self.original = document.tobytes()
+        # A short random workload can otherwise skip deletes entirely.
+        self.exercise_mutations = account == 0
 
     @task(8)
     def ask(self):
+        if self.exercise_mutations:
+            self.exercise_mutations = False
+            self.upload()
+            self.delete()
         with self.client.post("/api/chat", name="/api/chat", catch_response=True, json={
             "question": "What is the roadside assistance limit?",
         }) as response:
@@ -37,6 +44,8 @@ class LibraryUser(HttpUser):
                 response.failure("Unauthorized disclosure")
             elif "event: error" in response.text or "event: done" not in response.text:
                 response.failure("Safe provider or stream error")
+            elif "The limit is THB 2500. [[S1]]" not in response.text or "event: sources" not in response.text:
+                response.failure("Missing synthetic answer or citation")
 
     @task(1)
     def upload(self):

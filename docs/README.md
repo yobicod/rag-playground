@@ -4,6 +4,8 @@
 
 See [Hybrid retrieval and audit](p1-hybrid-and-audit.md) for rollout, verification and operational details.
 
+See the [release tests and AC01–AC20 matrix](release-tests.md) for the isolated verification command, coverage and remaining live checks.
+
 ## Database
 
 [Open the PostgreSQL ER diagram](database-erd.drawio) for all 14 tables and 84 columns at Alembic revision 0005. The overview shows primary keys, foreign keys, unique constraints, types, nullability and cardinality. Match each F-number to the second tab for ordered column pairs and delete rules across all 16 foreign keys. Update both tabs when the schema changes.
