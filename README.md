@@ -4,6 +4,12 @@
 
 A local permission-aware workspace for synthetic insurance documents. PostgreSQL governs document access and lifecycle. Qdrant stores vectors and identifiers. MinIO stores private files. Redis transports Celery work, with durable intent and replay state in PostgreSQL. OpenRouter performs all inference.
 
+## Architecture
+
+![Policy Library system architecture](docs/system-architecture.svg)
+
+[Open the editable architecture diagram](docs/system-architecture.drawio) · [Explore all project diagrams](docs/README.md)
+
 ## Start the local stack
 
 1. Copy `.env.example` to `.env`. Generate unique database, object-storage and JWT credentials. Use a URL-safe database password of random alphanumeric characters for the composed connection URL and a JWT secret of at least 32 characters. Keep `.env` private.

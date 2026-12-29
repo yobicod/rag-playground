@@ -2,6 +2,8 @@
 
 [Open the system architecture in draw.io](system-architecture.drawio) for an overview of the application, background processing, private storage and external inference. The shared OpenRouter adapter runs inside the API and worker processes. The storage boundary groups three services, each accessed directly by the relevant application code.
 
+The [SVG export](system-architecture.svg) is displayed in the project README. Regenerate it from the draw.io source when the architecture changes.
+
 See [Hybrid retrieval and audit](p1-hybrid-and-audit.md) for rollout, verification and operational details.
 
 See the [release tests and AC01–AC20 matrix](release-tests.md) for the isolated verification command, coverage and remaining live checks.
