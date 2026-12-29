@@ -981,7 +981,7 @@
         <mxCell id="c312" parent="1" vertex="1" value="have no foreign keys." style="fillColor=none;strokeColor=none;fontColor=#19364f;fontSize=16;fontFamily=Helvetica;fontStyle=0;align=left;spacingLeft=8;verticalAlign=middle;">
           <mxGeometry x="1630" y="1500" width="440" height="30" as="geometry" />
         </mxCell>
-      <mxCell id="audit_events-p1-0" parent="audit_events" vertex="1" value="" style="fillColor=#ffffff;strokeColor=none;fontColor=#485e73;fontSize=13;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;">
+        <mxCell id="audit_events-p1-0" parent="audit_events" vertex="1" value="" style="fillColor=#ffffff;strokeColor=none;fontColor=#485e73;fontSize=13;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;">
           <mxGeometry x="0" y="263" width="100" height="31" as="geometry" />
         </mxCell>
         <mxCell id="audit_events-p1-1" parent="audit_events" vertex="1" value="duration_ms" style="fillColor=#ffffff;strokeColor=none;fontColor=#19364f;fontSize=15;fontFamily=Helvetica;fontStyle=0;align=left;spacingLeft=8;verticalAlign=middle;">
@@ -999,11 +999,11 @@
         <mxCell id="document_chunks-p1-2" parent="document_chunks" vertex="1" value="tsvector ?" style="fillColor=#ffffff;strokeColor=none;fontColor=#445970;fontSize=14;fontFamily=Helvetica;fontStyle=0;align=left;spacingLeft=8;verticalAlign=middle;">
           <mxGeometry x="326" y="511" width="114" height="31" as="geometry" />
         </mxCell>
-        </root>
+      </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="Relationships and delete rules" id="Relationships">
-    <mxGraphModel pageWidth="1750" pageHeight="1110" page="1" grid="0">
+  <diagram name="Relationships and indexes" id="Relationships">
+    <mxGraphModel pageWidth="1750" pageHeight="1240" page="1" grid="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1372,6 +1372,15 @@
         </mxCell>
         <mxCell id="c123" parent="1" vertex="1" value="ON DELETE applies to physical row removal. Application deletion first marks documents DELETED and schedules cleanup." style="fillColor=none;strokeColor=none;fontColor=#19364f;fontSize=17;fontFamily=Helvetica;fontStyle=0;align=left;spacingLeft=8;verticalAlign=middle;">
           <mxGeometry x="32" y="1040" width="1680" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-index-0" parent="1" vertex="1" value="P1 indexes   /   Alembic 0004 and 0005" style="fillColor=none;strokeColor=none;fontColor=#19364f;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;">
+          <mxGeometry x="32" y="1090" width="1680" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-index-1" parent="1" vertex="1" value="document_chunks_search_gin    •    GIN (search_vector) on document_chunks. Removing a chunk removes its lexical entry." style="fillColor=none;strokeColor=none;fontColor=#19364f;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;">
+          <mxGeometry x="32" y="1132" width="1680" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-index-2" parent="1" vertex="1" value="audit_events_tenant_time    •    B-tree (tenant_id, timestamp DESC, id DESC) on audit_events. Worker duration_ms is nullable and must be nonnegative when present." style="fillColor=none;strokeColor=none;fontColor=#19364f;fontSize=17;fontFamily=Helvetica;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;">
+          <mxGeometry x="32" y="1174" width="1680" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

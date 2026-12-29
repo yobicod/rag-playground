@@ -41,7 +41,7 @@
         <mxCell id="api-title" parent="1" vertex="1" value="FastAPI" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#084C99;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="608" y="202" width="298" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="api-body" parent="1" vertex="1" value="Session and document ACLs&#10;Upload, sharing and deletion&#10;Scoped retrieval and SSE&#10;Tenant-admin audit API" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+        <mxCell id="api-body" parent="1" vertex="1" value="Session and document ACLs&#10;Upload, sharing and deletion&#10;Dense or hybrid retrieval and SSE&#10;Tenant-admin audit API" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="610" y="236" width="294" height="109" as="geometry" />
         </mxCell>
         <mxCell id="adapter" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFF1DA;strokeColor=#D6A451;strokeWidth=1.5;spacing=6;">
@@ -89,7 +89,7 @@
         <mxCell id="redis-title" parent="1" vertex="1" value="Redis" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#095C50;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="608" y="482" width="298" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="redis-body" parent="1" vertex="1" value="Celery tasks carry IDs only&#10;Rate limits and provider slots" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+        <mxCell id="redis-body" parent="1" vertex="1" value="Task IDs and document version&#10;Rate limits and provider slots" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="610" y="516" width="294" height="81" as="geometry" />
         </mxCell>
         <mxCell id="worker" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#E0F5EF;strokeColor=#6BAF9E;strokeWidth=1.5;spacing=6;">
@@ -98,7 +98,7 @@
         <mxCell id="worker-title" parent="1" vertex="1" value="Celery worker" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#095C50;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="1034" y="482" width="284" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="worker-body" parent="1" vertex="1" value="Isolated parsing and extraction&#10;Chunk indexing, cleanup and timings" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+        <mxCell id="worker-body" parent="1" vertex="1" value="Isolated parsing and extraction&#10;Lexical and vector indexing&#10;Cleanup and audit timings" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="1036" y="516" width="280" height="81" as="geometry" />
         </mxCell>
         <mxCell id="e34" parent="1" edge="1" source="dispatcher" target="redis" value="Publish" style="edgeStyle=none;rounded=1;strokeColor=#137965;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontFamily=Helvetica;fontColor=#137965;labelBackgroundColor=#FFFFFF;dashed=1;">
@@ -125,7 +125,7 @@
         <mxCell id="pg-title" parent="1" vertex="1" value="PostgreSQL" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontStyle=1;align=center;fontColor=#194372;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="292" y="777" width="351" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="pg-body" parent="1" vertex="1" value="Identities, grants and versions&#10;Canonical chunks and lexical GIN&#10;Outbox and redacted audit events" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+        <mxCell id="pg-body" parent="1" vertex="1" value="Identities, grants and versions&#10;Canonical chunks and lexical GIN&#10;Outbox, audit events and budgets" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=center;fontColor=#19334D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="294" y="811" width="347" height="86" as="geometry" />
         </mxCell>
         <mxCell id="minio" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;fontColor=#19334D;fillColor=#FFFFFF;strokeColor=#A6BFD9;strokeWidth=1.5;spacing=6;">
@@ -172,8 +172,11 @@
         <mxCell id="external-note" parent="1" vertex="1" value="Provider requests use&#10;server credentials.&#10;Only synthetic material&#10;is permitted." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=center;fontColor=#84480D;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="1380" y="392" width="258" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="note" parent="1" vertex="1" value="API commits document changes and outbox events together in PostgreSQL. The dispatcher publishes committed work to Redis." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=left;fontColor=#136459;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
+        <mxCell id="note" parent="1" vertex="1" value="Upload, retry and deletion commit outbox events with document changes. The dispatcher sends the work to Redis." style="rounded=1;arcSize=9;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=0;align=left;fontColor=#136459;fillColor=none;strokeColor=none;strokeWidth=1.5;spacing=6;">
           <mxGeometry x="265" y="368" width="310" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="fusion-note" parent="1" vertex="1" value="Dense search is the default.&#10;Hybrid search combines PostgreSQL and Qdrant ranks before table lookup and reranking." style="whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;align=center;fontColor=#345578;fillColor=none;strokeColor=none;">
+          <mxGeometry x="1368" y="570" width="258" height="160" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
