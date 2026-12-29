@@ -262,3 +262,51 @@ for (const width of [1440, 1280, 768, 390]) {
     await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   });
 }
+
+test("operational audit is restricted and readable on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let role = "user";
+  let auditRequests = 0;
+  await page.route("**/api/me", (route) =>
+    route.fulfill({ json: { ...account, role } }),
+  );
+  await page.route("**/api/audit", (route) => {
+    auditRequests++;
+    return route.fulfill({
+      json: {
+        summary: {
+          ingestion_failures: 2,
+          cleanup_failures: 1,
+          cleanup_pending: 1,
+          oldest_pending_seconds: 120,
+          longest_recent_cleanup_seconds: 42,
+        },
+        stage_timings_24h: [
+          { stage: "cleanup", attempts: 4, unsuccessful_attempts: 1, p95_ms: 250 },
+        ],
+        events: [{
+          timestamp: "2026-12-29T12:00:00Z",
+          action: "cleanup",
+          outcome: "failed",
+          duration_ms: 250,
+        }],
+      },
+    });
+  });
+
+  await page.goto("/audit");
+  await expect(page.getByText("Administrator access required.")).toBeVisible();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.getByRole("link", { name: "Operational audit" })).toHaveCount(0);
+  expect(auditRequests).toBe(0);
+
+  role = "admin";
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Operational audit" })).toBeVisible();
+  await expect(page.getByRole("table", { name: "Recent activity" })).toContainText("Failed");
+  await expect(page.getByRole("table", { name: "Stage timings over 24 hours" })).toContainText("250 ms");
+  await expect(page.getByText("2 min", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.getByRole("link", { name: "Operational audit" })).toHaveAttribute("aria-current", "page");
+});

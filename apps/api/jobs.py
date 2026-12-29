@@ -20,6 +20,7 @@ from redis.asyncio import Redis
 
 from .budget import Budget
 from .chunks import normalize
+from .lexical import index_text
 from .config import Settings
 from .database import connect
 from .openrouter import OpenRouter, ProviderConfigurationError, ProviderUnavailable
@@ -70,7 +71,7 @@ class Jobs:
                       AND d.external_processing_allowed
                       AND NOT EXISTS (SELECT 1 FROM embedding_indexes WHERE status='STAGING'))
                      OR (e.event_type='cleanup' AND d.status='DELETED'))
-                RETURNING e.*, d.tenant_id, d.storage_key, d.mime
+                RETURNING e.*, d.tenant_id, d.storage_key, d.mime, now() AS started_at
             """), {"event": event_id, "doc": doc_id, "version": version})
             job = result.mappings().one_or_none()
             if job:
@@ -177,6 +178,13 @@ class Jobs:
                     dispatch_after=now()
                 WHERE id=:event AND lease_token=:token
             """), params)
+            await conn.execute(text("""
+                INSERT INTO audit_events(tenant_id, document_id, action, outcome, duration_ms)
+                VALUES (:tenant, :doc, :action, :outcome,
+                        (EXTRACT(EPOCH FROM clock_timestamp()-:started_at)*1000)::integer)
+            """), {**params, "tenant": job["tenant_id"], "action": job["event_type"],
+                   "started_at": job["started_at"],
+                   "outcome": "complete" if success else "failed" if permanent else "retrying"})
 
     async def cleanup(self, job):
         doc_id = job["document_id"]
@@ -282,15 +290,16 @@ class Jobs:
                         for field in ("source_ref", "structured_table_json"):
                             if chunk[field] is not None:
                                 chunk[field] = json.dumps(chunk[field], ensure_ascii=False)
+                        chunk["search_terms"] = index_text(chunk["content"])
                         await lock.execute(text("""
                             INSERT INTO document_chunks
                               (id, document_id, version, ordinal, type, page, section, source_ref, content,
                                artifact_key, structured_table_json, extraction_method, uncertainty,
-                               extraction_model, embedding_index_id)
+                               extraction_model, embedding_index_id, search_vector)
                             VALUES (:id, :doc, :version, :ordinal, :type, :page, :section,
                                     CAST(:source_ref AS jsonb), :content, :artifact_key,
                                     CAST(:structured_table_json AS jsonb), :extraction_method, :uncertainty,
-                                    :extraction_model, :index)
+                                    :extraction_model, :index, to_tsvector('simple', :search_terms))
                             ON CONFLICT (id) DO NOTHING
                         """), chunk)
                         manifest.append(chunk)

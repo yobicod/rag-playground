@@ -256,7 +256,7 @@ async def main():
             async with app.state.sessions.begin() as db:
                 await db.execute(text(f"""
                     ALTER TABLE audit_events ADD CONSTRAINT test_reject_delete
-                    CHECK (document_id <> '{public}')
+                    CHECK (action <> 'delete' OR document_id <> '{public}')
                 """))
             try:
                 async with httpx.AsyncClient(

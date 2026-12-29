@@ -2,11 +2,17 @@
 
 [Open the system architecture in draw.io](system-architecture.drawio) for an overview of the application, background processing, private storage and external inference. The shared OpenRouter adapter runs inside the API and worker processes. The storage boundary groups three services, each accessed directly by the relevant application code.
 
+See [Hybrid retrieval and audit](p1-hybrid-and-audit.md) for rollout, verification and operational details.
+
+## Database
+
+[Open the PostgreSQL ER diagram](database-erd.drawio) for all 14 tables and 84 columns at Alembic revision 0005. The overview shows primary keys, foreign keys, unique constraints, types, nullability and cardinality. Match each F-number to the second tab for ordered column pairs and delete rules across all 16 foreign keys. Update both tabs when the schema changes.
+
 ## Feature sequences
 
-[Open all 23 diagrams](feature-sequences.drawio) in draw.io, or choose an individual file below. Each tab uses editable shapes and connectors. Read downward. Solid arrows show requests or actions, dashed arrows show replies and events. Blue bands describe stages and amber bands describe exceptions or alternate paths.
+[Open all 24 diagrams](feature-sequences.drawio) in draw.io, or choose an individual file below. Each tab uses editable shapes and connectors. Read downward. Solid arrows show requests or actions, dashed arrows show replies and events. Blue bands describe stages and amber bands describe exceptions or alternate paths.
 
-These diagrams describe implemented P0 behavior. Browser traffic passes through Next.js. Protected requests require a current session, tenant checks and applicable document permissions. Mutations require an origin check. OpenRouter calls use the server adapter. See [current requirements](../openspec/specs/) for scope.
+These diagrams describe the P0 workflows and the P1 additions. Browser traffic passes through Next.js. Protected requests require a current session, tenant checks and applicable document permissions. Mutations require an origin check. OpenRouter calls use the server adapter. See [current requirements](../openspec/specs/) for scope.
 
 ## Identity
 
@@ -43,3 +49,4 @@ These diagrams describe implemented P0 behavior. Browser traffic passes through 
 - [Provider budgets and concurrency](21-provider-budgets-and-concurrency.drawio) · [Implementation](../apps/api/budget.py)
 - [Embedding index migration](22-embedding-index-migration.drawio) · [Implementation](../apps/api/reindex.py)
 - [Liveness and readiness](23-liveness-and-readiness.drawio) · [Implementation](../apps/api/main.py)
+- [Tenant operational audit](24-tenant-operational-audit.drawio) · [Implementation](../apps/api/audit.py)

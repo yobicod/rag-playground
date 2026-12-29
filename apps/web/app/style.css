@@ -543,3 +543,58 @@ form select {
   flex: 0 1 auto;
   text-overflow: ellipsis;
 }
+
+.audit-view h2 {
+  margin: 32px 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.audit-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--gap);
+  margin: 24px 0;
+}
+
+.audit-summary > div {
+  padding: var(--gap);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--sheet);
+}
+
+.audit-summary dt {
+  color: var(--muted);
+  line-height: 1.47;
+}
+
+.audit-summary dd {
+  margin: 6px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.audit-table {
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--sheet);
+}
+
+.audit-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.audit-table :is(th, td) {
+  padding: 12px var(--gap);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.47;
+}
+
+.audit-table tbody tr:last-child > * {
+  border-bottom: 0;
+}

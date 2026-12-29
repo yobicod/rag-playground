@@ -13,7 +13,7 @@ export default async function Page({
   const path = (await params).screen ?? [];
   const [screen = "documents", documentId, extra] = path;
   if (
-    !["documents", "ask", "sign-in"].includes(screen) ||
+    !["documents", "ask", "audit", "sign-in"].includes(screen) ||
     extra ||
     (documentId && (screen !== "documents" || !uuid.test(documentId)))
   ) {

@@ -22,6 +22,8 @@ The only published port is loopback port 3000. For HTTPS set `COOKIE_SECURE=true
 
 Upload a generated PDF, DOCX, PNG or JPEG. Wait for READY, ask a question and open a citation. As Alice, grant Bob or Claims read access and verify Bob can download. Revoke the grant and verify the next request is denied. Delete as owner to remove access immediately. Check cleanup independently in PostgreSQL and inspect logs with `docker compose logs --tail 50 dispatcher worker`. Log messages identify failure classes or job IDs without source text.
 
+Administrators can open **Operational audit** to inspect tenant-local ingestion and cleanup. See [Hybrid retrieval and audit](docs/p1-hybrid-and-audit.md) for the optional search flag, backfill and measured results.
+
 The workspace has no persisted chat history. A deletion applies immediately to new authorized access. Cleanup targets active local stores. Already delivered bytes, provider retention and backups have independent lifecycles.
 
 ## Tests

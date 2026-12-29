@@ -1,12 +1,13 @@
 "use client";
 
+import AuditView from "./audit";
 import Chat from "./chat";
 import { Icon, Mark } from "./icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
-type User = { email: string };
+type User = { email: string; role: string };
 type Document = {
   id: string;
   filename: string;
@@ -98,7 +99,7 @@ export default function Workspace({
   }, []);
 
   useEffect(() => {
-    if (!user || screen === "ask" || documentId) return;
+    if (!user || screen !== "documents" || documentId) return;
     refresh().catch((error) => {
       setNotice(message(error));
       setLoadingList(false);
@@ -290,7 +291,7 @@ export default function Workspace({
       </main>
     );
 
-  const currentScreen = screen === "ask" ? "ask" : "documents";
+  const currentScreen = screen;
   const filtered = docs.filter(
     (doc) =>
       (tab === "All files" || doc.is_owner === (tab === "Owned by me")) &&
@@ -327,6 +328,12 @@ export default function Workspace({
         <Icon name="chat" />
         Ask documents
       </Link>
+      {user?.role === "admin" && (
+        <Link href="/audit" aria-current={currentScreen === "audit" ? "page" : undefined}>
+          <Icon name="clock" />
+          Operational audit
+        </Link>
+      )}
     </nav>
   );
   const brand = (
@@ -428,6 +435,8 @@ export default function Workspace({
         )}
         {currentScreen === "ask" ? (
           <Chat key={scopedDocumentId} documentId={scopedDocumentId} />
+        ) : currentScreen === "audit" ? (
+          <AuditView allowed={user.role === "admin"} />
         ) : documentId ? (
           <>
             <Link className="text-link" href="/documents">

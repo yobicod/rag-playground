@@ -10,7 +10,7 @@ Test AC20 and give administrators a redacted view of operational failures. Keep 
 
 Use PostgreSQL simple FTS with a GIN index on canonical chunks. Apply identical deterministic dictionary segmentation at ingestion and query time for Thai. Filter by tenant, actor grants, scope, READY state, version and active index before LIMIT. Fuse by chunk ID using the sum of 1/(60 + one-based rank) across branches. Recheck eligibility before reranking, generation and streaming.
 
-Use existing audit events and stage timings. Restrict the API and UI to tenant administrators, derive tenant from the session and allowlist metadata fields. This proposed role grants no document access. Follow DESIGN.md for the view.
+Use existing audit events and stage timings. Reuse the existing tenant-scoped admin role. Derive tenant from the session and allowlist metadata fields. Document access continues to require the ordinary ACLs. Follow DESIGN.md for the view.
 
 ## Risks / Trade-offs
 
@@ -22,4 +22,4 @@ Backfill current chunks in batches with the feature off. Check concurrent deleti
 
 ## Open Questions
 
-Confirm the audit audience and review measured quality and latency before changing defaults. Any live comparison requires separate spending approval.
+Review measured quality and latency before changing defaults. Any live comparison requires separate spending approval.

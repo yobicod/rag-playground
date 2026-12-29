@@ -9,6 +9,7 @@ from redis.asyncio import Redis
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from .audit import router as audit_router
 from .auth import router as auth_router
 from .chat import router as chat_router
 from .config import Settings
@@ -42,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Policy Library", lifespan=lifespan)
     app.add_middleware(UploadLimit, limit=MAX_UPLOAD + 64 * 1024)
     app.include_router(auth_router)
+    app.include_router(audit_router)
     app.include_router(chat_router)
     app.include_router(documents_router)
     app.include_router(permissions_router)

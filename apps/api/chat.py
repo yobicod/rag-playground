@@ -10,10 +10,12 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from qdrant_client import AsyncQdrantClient, models
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from .access import READ, TENANT_DOCUMENT, scope
 from .auth import Identity, csrf, identity, limit
 from .budget import Budget
+from .lexical import fuse, query_text
 from .openrouter import OpenRouter, ProviderError, ProviderUnavailable
 from .telemetry import measure, record
 
@@ -97,6 +99,41 @@ class Search:
 
     async def candidates(self, vectors, vector, allowed, index):
         return await self.vector_matches(vectors, vector, allowed, index)
+
+    async def lexical_matches(self, index):
+        query = query_text(self.body.question)
+        if not query:
+            return []
+        user = await identity(self.request)
+        if user.id != self.user.id or user.tenant_id != self.user.tenant_id:
+            raise EvidenceChanged()
+        params = {**scope(user), "scope": self.body.document_ids, "index": index["id"],
+                  "query": query, "limit": MAX_CANDIDATES}
+        async with self.state.sessions() as db:
+            await db.execute(text("SET LOCAL statement_timeout = '1500ms'"))
+            return (await db.execute(text(f"""
+                SELECT c.id AS chunk_id, d.id, d.version, d.filename, c.content, c.page,
+                    c.section, c.artifact_key, c.uncertainty, c.type, c.extraction_method
+                FROM document_chunks c
+                JOIN documents d ON d.id=c.document_id AND d.version=c.version
+                JOIN embedding_indexes i ON i.id=c.embedding_index_id AND i.status='ACTIVE'
+                CROSS JOIN to_tsquery('simple', :query) q
+                WHERE {TENANT_DOCUMENT} AND {READ} AND d.status='READY'
+                    AND c.embedding_index_id=:index AND c.search_vector @@ q
+                    AND (CAST(:scope AS uuid[]) IS NULL OR d.id=ANY(CAST(:scope AS uuid[])))
+                ORDER BY ts_rank_cd(c.search_vector, q) DESC, c.id
+                LIMIT :limit
+            """), params)).mappings().all()
+
+    async def hybrid_candidates(self, dense, index):
+        if not self.state.settings.hybrid_search_enabled:
+            return dense
+        try:
+            with measure("retrieval.lexical"):
+                lexical = await self.lexical_matches(index)
+        except SQLAlchemyError:
+            return dense
+        return fuse(dense, lexical, MAX_CANDIDATES)
 
     async def expand_tables(self, vectors, vector, dense, index):
         if not TABLE_QUESTION.search(self.body.question):
@@ -258,7 +295,8 @@ async def answer(search):
         try:
             with measure("retrieval.search_and_fetch"):
                 dense, scores = await search.candidates(vectors, vector, allowed, index)
-                candidates = await search.expand_tables(vectors, vector, dense, index)
+                ranked = await search.hybrid_candidates(dense, index)
+                candidates = await search.expand_tables(vectors, vector, ranked, index)
         finally:
             await vectors.close()
         if not candidates:

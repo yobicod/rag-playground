@@ -28,5 +28,6 @@ class Settings(BaseSettings):
     rerank_reserve_microusd: int = Field(default=100_000, gt=0)
     vision_reserve_microusd: int = Field(default=250_000, gt=0)
     generation_reserve_microusd: int = Field(default=200_000, gt=0)
+    hybrid_search_enabled: bool = False
     rerank_min_score: float = Field(default=0.35, ge=0, le=1)
     dense_min_score: float = Field(default=0.45, ge=0, le=1)

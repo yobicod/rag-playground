@@ -27,3 +27,14 @@ The system SHALL bound work and report redacted stage timing, failures, cleanup 
 #### Scenario: Quality exercise
 - **WHEN** the labeled synthetic suite runs
 - **THEN** extraction, retrieval, citations, groundedness, abstention and disclosures are reported by modality and language. Live verification requires separate budgeted evidence.
+
+### Requirement: Restricted operational audit
+The system SHALL expose only redacted tenant-local audit metadata and operational summaries to authorized tenant administrators.
+
+#### Scenario: Tenant administrator inspects failures
+- **WHEN** an administrator opens the operational view
+- **THEN** the view shows tenant-local outcomes, failure counts, cleanup lag and stage timings without document content, prompts, answers or credentials.
+
+#### Scenario: Unauthorized audit request
+- **WHEN** an ordinary user requests audit data or an administrator targets a different tenant
+- **THEN** the server discloses no restricted records or counts, and audit access grants no document permissions.

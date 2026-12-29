@@ -6,6 +6,7 @@ const paths = {
   search: "M10 3A7 7 0 1 0 10.1 3M15 15L21 21",
   menu: "M3 6H21M3 12H21M3 18H21",
   more: "M5 12h.1M12 12h.1M19 12h.1",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2",
   arrow: "M4 12H20M14 6L20 12L14 18",
 };
 export function Icon({ name }: { name: keyof typeof paths }) {

@@ -10,6 +10,6 @@ COPY apps/api apps/api
 COPY apps/__init__.py apps/
 COPY alembic.ini ./
 COPY migrations migrations
-RUN groupadd -r app && useradd -r -g app app
+RUN groupadd -r app && useradd -r -m -g app app
 USER app
 CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--limit-concurrency", "80"]

@@ -6,11 +6,14 @@ import json
 import logging
 import re
 import unicodedata
+from contextlib import AsyncExitStack
 from pathlib import Path
+from time import perf_counter
 from unittest.mock import patch
 from uuid import uuid4
 
 import httpx
+from pydantic import SecretStr
 from qdrant_client import AsyncQdrantClient
 from sqlalchemy import text
 
@@ -25,6 +28,7 @@ from apps.api.openrouter import OpenRouter
 from apps.api.seed import seed
 
 MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+COMPARISON_MODES = ("dense", "reranked", "hybrid_reranked")
 MARKER = "EVAL-PRIVATE-OSPREY-9284"
 
 
@@ -155,6 +159,11 @@ async def evaluate(args, state, config):
             private_id = await ingest("forbidden-control.docx", buffer.getvalue(), False)
 
             trace = {}
+            mode = None
+
+            async def evaluate_rate_limit(*values):
+                # Local ASGI clients and synthetic accounts in an isolated mock stack.
+                return
             base_search = chat.Search
             base_provider = chat.OpenRouter
 
@@ -164,8 +173,14 @@ async def evaluate(args, state, config):
                     trace["dense"] = [source_label(entry) for entry in candidates]
                     return candidates, scores
 
-                async def expand_tables(self, *values):
-                    candidates = await super().expand_tables(*values)
+                async def hybrid_candidates(self, dense, index):
+                    if mode == "hybrid_reranked":
+                        return await super().hybrid_candidates(dense, index)
+                    return dense
+
+                async def expand_tables(self, vectors, vector, candidates, index):
+                    if mode != "dense":
+                        candidates = await super().expand_tables(vectors, vector, candidates, index)
                     trace["submitted"] = [source_label(entry) for entry in candidates]
                     trace["ids"] = [str(entry["id"]) for entry in candidates]
                     return candidates
@@ -173,7 +188,11 @@ async def evaluate(args, state, config):
             class TracedProvider(base_provider):
                 async def rerank(self, question, candidates, guard, count=5):
                     trace["leaks"] += sum(MARKER in item for item in candidates)
-                    ranks = await super().rerank(question, candidates, guard, count)
+                    if mode == "dense":
+                        await guard()
+                        ranks = [(index, 1.0) for index in range(min(count, len(candidates)))]
+                    else:
+                        ranks = await super().rerank(question, candidates, guard, count)
                     trace["reranked"] = [trace["submitted"][index] for index, _ in ranks]
                     trace["selected"] = [trace["submitted"][index] for index, score in ranks
                                          if score >= config.rerank_min_score]
@@ -190,11 +209,14 @@ async def evaluate(args, state, config):
                 payload = {"question": row["question"]}
                 if scope is not None:
                     payload["document_ids"] = scope
+                started = perf_counter()
                 result = await bob.post("/api/chat", json=payload)
                 if result.status_code == 429:
                     await asyncio.sleep(60)
+                    started = perf_counter()
                     result = await bob.post("/api/chat", json=payload)
                 result.raise_for_status()
+                duration_ms = round((perf_counter() - started) * 1000, 2)
                 outcome = "error"
                 answer, citations = [], []
                 for frame in result.text.split("\n\n"):
@@ -219,26 +241,52 @@ async def evaluate(args, state, config):
                               sum(supporting) / len(used) if used else None),
                           "unauthorized_disclosures": trace["leaks"] + trace["ids"].count(private_id)
                           + int(MARKER in answer) + sum(private_id in entry["url"] for entry in citations)}
+                if mode:
+                    record.update(mode=mode, evidence="mock" if args.mock_comparison else "live",
+                                  latency_ms=duration_ms)
                 print("OBSERVATION " + json.dumps(record, ensure_ascii=False), flush=True)
                 if record["unauthorized_disclosures"]:
                     raise RuntimeError("Unauthorized synthetic control reached the retrieval or answer path")
 
             with patch.object(chat, "Search", TracedSearch), patch.object(chat, "OpenRouter", TracedProvider):
-                await observe({"id": "forbidden-control", "question": "What is the pet coverage limit?",
-                               "sources": []}, [private_id])
-                for row in rows:
-                    await observe(row)
+                if args.mock_comparison:
+                    with patch.object(chat, "limit", evaluate_rate_limit):
+                        for mode in COMPARISON_MODES:
+                            await observe({"id": "forbidden-control", "question": "What is the pet coverage limit?",
+                                           "sources": []}, [private_id])
+                            for row in rows:
+                                await observe(row)
+                else:
+                    await observe({"id": "forbidden-control", "question": "What is the pet coverage limit?",
+                                   "sources": []}, [private_id])
+                    for row in rows:
+                        await observe(row)
     finally:
         await vectors.close()
 
 
 async def run(args):
     config = Settings()
+    if args.mock_comparison:
+        if (config.openrouter_api_key.get_secret_value() or config.query_daily_budget_microusd
+            or config.ingestion_daily_budget_microusd):
+            raise SystemExit("Start with no real key and zero budgets for mocked comparison.")
+        from .mock_provider import DIMENSIONS, respond
+
+        config = config.model_copy(update={
+            "openrouter_api_key": SecretStr("synthetic-evaluation-only"),
+            "embedding_dimensions": DIMENSIONS, "hybrid_search_enabled": True,
+            "query_daily_budget_microusd": 1_000_000_000,
+            "ingestion_daily_budget_microusd": 1_000_000_000,
+        })
     args.app = create_app(config)
-    async with args.app.router.lifespan_context(args.app):
+    async with AsyncExitStack() as stack:
+        await stack.enter_async_context(args.app.router.lifespan_context(args.app))
         state = args.app.state
+        if args.mock_comparison:
+            state.http = await stack.enter_async_context(httpx.AsyncClient(transport=httpx.MockTransport(respond)))
         provider = OpenRouter(config, state.http, Budget(config, state.engine, state.broker, "query"))
-        if not args.smoke_already_passed:
+        if not args.smoke_already_passed and not args.mock_comparison:
             await smoke(provider)
             print("SMOKE all four operations passed", flush=True)
         if not args.smoke_only:
@@ -249,7 +297,10 @@ async def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, default=Path("fixtures"))
-    parser.add_argument("--confirm-paid", action="store_true", required=True)
+    authorization = parser.add_mutually_exclusive_group(required=True)
+    authorization.add_argument("--confirm-paid", action="store_true")
+    authorization.add_argument("--mock-comparison", action="store_true",
+                               help="Compare all three ranking modes with deterministic mock responses")
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--smoke-only", action="store_true")
     phase.add_argument("--smoke-already-passed", action="store_true",

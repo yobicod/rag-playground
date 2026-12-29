@@ -983,6 +983,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "pyjwt" },
     { name = "pymupdf" },
+    { name = "pythainlp" },
     { name = "python-docx" },
     { name = "python-multipart" },
     { name = "qdrant-client" },
@@ -1011,6 +1012,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = "==2.10.1" },
     { name = "pyjwt", specifier = "==2.12.0" },
     { name = "pymupdf", specifier = "==1.26.5" },
+    { name = "pythainlp", specifier = "==5.1.2" },
     { name = "python-docx", specifier = "==1.2.0" },
     { name = "python-multipart", specifier = "==0.0.26" },
     { name = "qdrant-client", specifier = "==1.15.1" },
@@ -1300,6 +1302,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/4e/51/f8794af39eeb870e87a8c8068642fc07bce0c854d6865d7dd0f2a9d338c2/pytest_asyncio-1.1.0.tar.gz", hash = "sha256:796aa822981e01b68c12e4827b8697108f7205020f24b5793b3c41555dab68ea", size = 46652, upload-time = "2025-07-16T04:29:26.393Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c7/9d/bf86eddabf8c6c9cb1ea9a869d6873b46f105a5d292d3a6f7071f5b07935/pytest_asyncio-1.1.0-py3-none-any.whl", hash = "sha256:5fe2d69607b0bd75c656d1211f969cadba035030156745ee09e7d71740e58ecf", size = 15157, upload-time = "2025-07-16T04:29:24.929Z" },
+]
+
+[[package]]
+name = "pythainlp"
+version = "5.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/74/23/bf5624c7dacb7474fd9aad9db3331a8bba70bd664258e61c76c26ab7cdff/pythainlp-5.1.2.tar.gz", hash = "sha256:035f158007c9c6289cb5afe9b254ecd8177b3b3ea9b184ad842e0e96dd32d3d1", size = 18714051, upload-time = "2025-05-09T09:04:00.979Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/aa/a1/a67a7fc010d7b6fe0eceb5c0a568b2528db4a1437f2f094c619f909337cd/pythainlp-5.1.2-py3-none-any.whl", hash = "sha256:73cd6b20c0499d11ae8b056dcb65f909867cc80cdc2520b80d449899657de2b1", size = 19256161, upload-time = "2025-05-09T09:03:57.799Z" },
 ]
 
 [[package]]

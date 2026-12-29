@@ -1,6 +1,6 @@
 ## Why
 
-PRD v2.0 AC20 calls for measuring whether keyword matches improve Thai and English policy lookup without weakening document access. Operators also need a restricted view of failures and pending cleanup. This P1 proposal awaits separate review.
+PRD v2.0 AC20 calls for measuring whether keyword matches improve Thai and English policy lookup without weakening document access. Operators also need a restricted view of failures and pending cleanup.
 
 ## What Changes
 
@@ -21,4 +21,4 @@ None.
 
 ## Impact
 
-Affects canonical chunk indexing and deletion, retrieval, evaluation scripts, administrative API and UI. Use existing services and OpenRouter only for inference. No implementation or paid evaluation is authorized by this proposal.
+Affects canonical chunk indexing and deletion, retrieval, evaluation scripts, administrative API and UI. Use existing services and OpenRouter only for inference. Live evaluation requires separate spending approval.
